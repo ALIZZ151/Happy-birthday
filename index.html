@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Birthday Special</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <audio id="birthdayMusic" src="assets/lagu.mp3" loop preload="auto"></audio>
+    <audio id="popSound" src="assets/pop.mp3" preload="auto"></audio>
+
+    <!-- HALAMAN 1: WELCOME -->
+    <section class="scene scene-welcome active" id="welcomeScene">
+      <div class="welcome-bg">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+
+        <span class="spark spark-1">✦</span>
+        <span class="spark spark-2">✧</span>
+        <span class="spark spark-3">✦</span>
+        <span class="spark spark-4">✧</span>
+
+        <span class="float-icon icon-1">🎂</span>
+        <span class="float-icon icon-2">🎈</span>
+        <span class="float-icon icon-3">🎁</span>
+      </div>
+
+      <div class="welcome-card">
+        <div class="badge">Birthday Website ✨</div>
+
+        <h1>Selamat Datang</h1>
+
+        <p>
+          Ada sesuatu kecil yang dibuat khusus buat kakak.
+          Mungkin sederhana, tapi dibuat pakai niat yang tulus.
+        </p>
+
+        <button class="primary-btn" id="nextBtn">
+          <span>Lanjut</span>
+          <b>➜</b>
+        </button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: BALON + KUE -->
+    <section class="scene scene-party" id="partyScene">
+      <video class="page-video" id="partyVideo" autoplay muted loop playsinline>
+        <source src="assets/bg-party.mp4" type="video/mp4">
+      </video>
+
+      <div class="page-overlay"></div>
+      <div class="moving-light light-1"></div>
+      <div class="moving-light light-2"></div>
+
+      <div class="party-content">
+        <div class="party-header" id="partyHeader">
+          <div class="badge glass">Birthday Mission 🎈</div>
+
+          <h2>Pecahin Balonnya Dulu</h2>
+
+          <p id="balloonInfo">
+            Sentuh semua balon yang bergerak, nanti ada kejutan setelahnya.
+          </p>
+        </div>
+
+        <div class="balloon-stage" id="balloonStage">
+          <button class="balloon balloon-1" aria-label="Balon 1"><span></span><i></i></button>
+          <button class="balloon balloon-2" aria-label="Balon 2"><span></span><i></i></button>
+          <button class="balloon balloon-3" aria-label="Balon 3"><span></span><i></i></button>
+          <button class="balloon balloon-4" aria-label="Balon 4"><span></span><i></i></button>
+          <button class="balloon balloon-5" aria-label="Balon 5"><span></span><i></i></button>
+          <button class="balloon balloon-6" aria-label="Balon 6"><span></span><i></i></button>
+        </div>
+
+        <section class="cake-section hidden" id="cakeSection">
+          <div class="cake-text">
+            <div class="badge glass">Special Cake 🎂</div>
+
+            <h2>Sekarang Tiup Lilinnya</h2>
+
+            <p>
+              Sentuh tombol di bawah, nanti 4 lilinnya mati dan lanjut ke hadiah.
+            </p>
+          </div>
+
+          <div class="cake-hero">
+            <div class="cake-glow"></div>
+
+            <div class="cake-stage">
+              <img src="assets/cake.png" alt="Birthday Cake" class="cake-image">
+
+              <div class="candle-layer">
+                <div class="candle candle-1"><span class="wick"></span><span class="flame"></span></div>
+                <div class="candle candle-2"><span class="wick"></span><span class="flame"></span></div>
+                <div class="candle candle-3"><span class="wick"></span><span class="flame"></span></div>
+                <div class="candle candle-4"><span class="wick"></span><span class="flame"></span></div>
+              </div>
+
+              <div class="smoke-box hidden" id="smokeBox">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cake-actions">
+            <button class="primary-btn blow-btn" id="blowBtn">
+              <span>Tiup Lilin</span>
+              <b>🕯️</b>
+            </button>
+
+            <button class="primary-btn gift-next-btn hidden" id="giftNextBtn">
+              <span>Buka Hadiah</span>
+              <b>🎁</b>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: KADO + BUNGA + PESAN -->
+    <section class="scene scene-gift" id="giftScene">
+      <video class="page-video" id="giftVideo" autoplay muted loop playsinline>
+          <source src="assets/bg-party.mp4" type="video/mp4">
+      </video>
+
+      <div class="gift-overlay"></div>
+      <div class="gift-orb gift-orb-1"></div>
+      <div class="gift-orb gift-orb-2"></div>
+
+      <div class="gift-content">
+        <div class="gift-header" id="giftHeader">
+          <div class="badge glass">Last Surprise 🎁</div>
+          <h2>Buka Kadonya Pelan-Pelan</h2>
+          <p id="giftHint">
+            Sentuh kadonya beberapa kali sampai hadiah terakhir muncul.
+          </p>
+        </div>
+
+        <button class="gift-click-area" id="giftBox" aria-label="Buka Kado">
+          <div class="gift-light"></div>
+
+          <div class="gift-object">
+            <div class="gift-lid">
+              <span class="lid-ribbon"></span>
+              <span class="gift-bow bow-left"></span>
+              <span class="gift-bow bow-right"></span>
+              <span class="gift-bow bow-center"></span>
+            </div>
+
+            <div class="gift-body">
+              <span class="vertical-ribbon"></span>
+              <span class="horizontal-ribbon"></span>
+            </div>
+          </div>
+        </button>
+
+        <section class="flower-reveal hidden" id="flowerReveal">
+          <div class="flower-glow"></div>
+
+          <img src="assets/flower.png" alt="Bunga" class="flower-image">
+
+          <div class="message-card" id="messageCard">
+            <div class="badge message-badge">Pesan Buat Kakak 🤍</div>
+            <div class="type-text" id="typeText"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="confetti-layer" id="confettiLayer"></div>
+    <div class="pop-layer" id="popLayer"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
